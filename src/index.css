@@ -1,7 +1,12 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Dank Mono';
+  src: url('/src/assets/fonts/Dank\ Mono\ Italic.otf') format('opentype');
+}
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  /* font-family: system-ui, Avenir, Helvetica, Arial, sans-serif; */
+  font-family: Dank Mono, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
