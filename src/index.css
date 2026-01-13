@@ -6,14 +6,9 @@
   src: url('/src/assets/fonts/Dank\ Mono\ Italic.otf') format('opentype');
 }
 :root {
-  /* font-family: system-ui, Avenir, Helvetica, Arial, sans-serif; */
   font-family: Dank Mono, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -21,28 +16,73 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 body {
-  margin: 0;
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  /* min-width: 320px;
+  min-height: 100vh; */
+  /* background: var(--bg-image); */
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  transition: opacity 0.4s ease-in-out;
+  z-index: -1;
 }
 
+@layer base {
+  :root {
+    --bg-from: 169 201 255;
+    --bg-to: 255 187 236;
+  }
+  .dark {
+    /* --bg-from: 139 198 236;
+    --bg-to: 149 153 226; */
+    --bg-from: 35 78 128;   
+    --bg-to: 88 79 144;
+  }
+
+  html,
+  body {
+    @apply text-gray-700 dark:text-[#ffffffde] p-1 md:p-3 text-sm md:text-base;
+    background-image: linear-gradient(
+      180deg,
+      rgb(var(--bg-from)),
+      rgb(var(--bg-to))
+    );
+    transition: background-image 0.4s ease-in-out;
+
+    h1 {
+      @apply text-4xl md:text-5xl font-bold;
+    }
+    h2 {
+      @apply text-3xl md:text-4xl font-semibold;
+    }
+    h3 {
+      @apply text-2xl md:text-3xl font-medium;
+    }
+    h4 {
+      @apply text-xl md:text-2xl font-medium;
+    }
+    h5 {
+      @apply text-lg md:text-xl font-medium;
+    }
+    h6 {
+      @apply text-base md:text-lg font-medium;
+    }
+  }
+}
+
+button:hover {
+  cursor: pointer;
+}
 button {
   border-radius: 8px;
   border: 1px solid transparent;
@@ -53,9 +93,6 @@ button {
   background-color: #1a1a1a;
   cursor: pointer;
   transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
 }
 button:focus,
 button:focus-visible {
