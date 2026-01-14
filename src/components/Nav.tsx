@@ -1,17 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { useTheme } from '../hooks/useTheme';
 
 const Nav = () => {
-    const [theme, setTheme] = useState('light');
-    useEffect(() => {
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-    }, [theme]);
-
-    const toggleTheme = () => {  
-    setTimeout(() => setTheme(theme === 'light' ? 'dark' : 'light'), 250);
-  }
+    const { theme, toggleTheme } = useTheme();
+    const mute = useState(false);
+  
   return (
     <div>
-        <i onClick={() => toggleTheme()} className={`fa-regular fa-${theme === 'dark' ? "sun" : "moon"} fa-xl hover:cursor-pointer duration-200 hover:scale-110 hover:-rotate-20 rotate-0 active:scale-75`}></i>
+        <i onClick={() => toggleTheme()} className={`fa-regular fa-${theme === 'light' ? "sun" : "moon"} fa-xl hover:cursor-pointer duration-200 hover:scale-110 hover:-rotate-20 rotate-0 active:scale-75`}></i>
+        <i className={`fa-solid fa-${mute ? "volume-xmark" : "volume-high"} fa-lg ml-4 hover:cursor-pointer duration-200 hover:scale-110 active:scale-75`}></i>
     </div>
   )
 }
