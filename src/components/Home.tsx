@@ -1,0 +1,59 @@
+import { menus } from "../constants"
+
+const Home = () => {
+  return (
+    <section className="min-h-screen fixed flex items-center">
+      {/* Mobile layout */}
+      <div className="flex flex-col items-center text-center gap-6 px-6 md:hidden">
+        <h1>hello! i'm ei</h1>
+        <p className="max-w-sm">
+          I design and build calm, minimal interfaces.
+        </p>
+        <button className="px-6 py-3 rounded-full bg-black text-white">
+          View work
+        </button>
+      </div>
+
+      {/* Desktop layout */}
+      <div className="hidden md:grid md:grid-cols-2 items-center w-full px-16">
+        {/* <div className="fixed flex mx-auto w-screen h-screen items-center justify-center z-0"> */}
+
+          <div className="fixed inset-0 z-10 flex items-center justify-center pointer-events-none">
+            <div className="pointer-events-auto">
+              <div className="rounded-t-lg font-mono flex items-center bg-linear-to-br from-[#FFD6C9] to-[#FFC1B5] dark:from-[#3D2721] dark:to-[#4A2B23] border-x-2 border-t-2 dark:border-x-2 dark:border-t-2 text-white text-xl top-0 left-0 px-6 py-3">
+                <div className="flex gap-1 text-sm">
+                  <span>🤍</span>
+                  <span>🤍</span>
+                  <span>🤍</span>
+                </div>
+                <div className="flex ml-2 grow flex-row justify-between">home</div>
+              </div>
+
+              <div className="justify-center items-center flex flex-col bg-white/95 dark:bg-black/65 border-white border-2 rounded-b-xl m-0 shadow-flat w-(--window-width) h-(--window-height)">
+                <div className="my-10">
+                  <p className="text-center font-mono font-medium font-body text-6xl">hi! <span className="font-bold text-transparent bg-clip-text bg-linear-to-r from-indigo-300 via-blue-300 to-pink-500">i’m ei</span></p>
+                  <p className="text-center font-mono text-lg">developer | part-time chiikawa</p>      
+                </div>
+                <div className="flex gap-8 justify-center">
+                  {menus.map((item) => (
+                    <div key={item.id} className="flex justify-center">
+                        <div className="flex flex-col justify-center items-center">
+                          <button type="button" className="w-18 hover:scale-105">
+                              <img src={item.icon} alt={item.name} loading="lazy" className={item.canOpen ? '' : 'opacity-60'} />
+                              <div>{item.name}</div>
+                          </button>
+                        </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        {/* </div> */}
+      </div>
+    </section>
+  )
+}
+
+export default Home

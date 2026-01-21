@@ -22,36 +22,27 @@ body {
   width: 100dvw;
   height: 100dvh;
   overflow: hidden;
-  display: flex;
-  /* min-width: 320px;
-  min-height: 100vh; */
-  /* background: var(--bg-image); */
 }
 
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  transition: opacity 0.4s ease-in-out;
-  z-index: -1;
+@theme {
+  --text-color: #F2A29B;
 }
 
 @layer base {
   :root {
     --bg-from: 169 201 255;
     --bg-to: 255 187 236;
+    --window-width: clamp(40rem,calc(50vw + 5rem),50rem);
+    --window-height: clamp(25rem,calc(50vh + 5rem),35rem);
   }
   .dark {
-    /* --bg-from: 139 198 236;
-    --bg-to: 149 153 226; */
     --bg-from: 35 78 128;   
     --bg-to: 88 79 144;
   }
 
   html,
   body {
-    @apply text-gray-700 dark:text-[#ffffffde] p-1 md:p-3 text-sm md:text-base;
+    @apply text-gray-700 dark:text-[#ffffffde] p-1 md:p-3 antialiased duration-200 select-none overscroll-none text-sm md:text-base;
     background-image: linear-gradient(
       180deg,
       rgb(var(--bg-from)),
@@ -82,17 +73,6 @@ body::after {
 
 button:hover {
   cursor: pointer;
-}
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
 }
 button:focus,
 button:focus-visible {
