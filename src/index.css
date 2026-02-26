@@ -43,7 +43,7 @@ body {
 
   html,
   body {
-    @apply font-mono text-gray-700 dark:text-[#ffffffde] p-1 md:p-3 antialiased duration-200 cursor-default select-none overscroll-none text-sm md:text-base;
+    @apply font-mono text-gray-700 dark:text-[#ffffffde] p-1 md:p-3 antialiased duration-200 select-none overscroll-none text-sm md:text-base;
     background-image: linear-gradient(
       180deg,
       rgb(var(--bg-from)),

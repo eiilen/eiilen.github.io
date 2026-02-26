@@ -1,14 +1,12 @@
 import { useSyncExternalStore } from "react";
 import { INITIAL_Z_INDEX, WINDOW_CONFIG } from "../constants";
 
-// 1. Move state OUTSIDE the hook so it is global
 let globalWindows = { ...WINDOW_CONFIG };
 let globalNextZIndex = INITIAL_Z_INDEX + 1;
 let listeners: Array<() => void> = [];
 
 const emitChange = () => listeners.forEach(fn => fn());
 
-// 2. The Logic (The "incorrect" part you had, now updating global variables)
 export const windowActions = {
   openWindow: (key: string, data = null) => {
     const win = globalWindows[key];
@@ -51,7 +49,6 @@ export const windowActions = {
   }
 };
 
-// 3. The Hook that components actually use
 export function useWindowStore() {
   const state = useSyncExternalStore(
     (listener) => {
@@ -60,7 +57,7 @@ export function useWindowStore() {
         listeners = listeners.filter(l => l !== listener);
       };
     },
-    () => globalWindows // Snapshot of current state
+    () => globalWindows
   );
 
   return { windows: state, ...windowActions };
