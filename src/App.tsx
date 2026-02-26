@@ -1,6 +1,10 @@
 import './App.css'
 import Home from './components/Home'
 import Nav from './components/Nav'
+import gsap from "gsap"
+import { Draggable } from "gsap/Draggable"
+import AboutMe from './windows/AboutMe'
+gsap.registerPlugin(Draggable)
 
 function App() {
 
@@ -8,6 +12,8 @@ function App() {
     <>
       <Nav />
       <Home />
+
+      <AboutMe />
     </>
   )
 }

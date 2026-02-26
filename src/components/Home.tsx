@@ -1,6 +1,19 @@
 import { menus } from "../constants"
+import { useLocationStore } from "../store/location"
+import { useWindowStore } from "../store/window"
 
 const Home = () => {
+  const { openWindow, windows } = useWindowStore() as any
+  const { setActiveLocation } = useLocationStore() as any
+  
+  const handleClickApp = (app: any) => {
+      const window = windows[app.id]
+      
+      if (!window) return
+    
+      setActiveLocation(app.id)
+      openWindow(app.id)
+  }
   return (
     <section className="min-h-screen fixed flex items-center">
       {/* Mobile layout */}
@@ -31,15 +44,16 @@ const Home = () => {
 
               <div className="justify-center items-center flex flex-col bg-white/95 dark:bg-black/65 border-white border-2 rounded-b-xl m-0 shadow-flat w-(--window-width) h-(--window-height)">
                 <div className="my-10">
-                  <p className="text-center font-mono font-medium font-body text-6xl">hi! <span className="font-bold text-transparent bg-clip-text bg-linear-to-r from-indigo-300 via-blue-300 to-pink-500">i’m ei</span></p>
+                  <p className="text-center font-mono font-medium font-body text-6xl">hi! <span className="font-bold text-transparent bg-clip-text bg-linear-to-r from-blue-300 via-indigo-300 to-pink-500">i’m ilen</span></p>
                   <p className="text-center font-mono text-lg">developer | part-time chiikawa</p>      
                 </div>
                 <div className="flex gap-8 justify-center">
                   {menus.map((item) => (
                     <div key={item.id} className="flex justify-center">
                         <div className="flex flex-col justify-center items-center">
-                          <button type="button" className="w-18 hover:scale-105">
-                              <img src={item.icon} alt={item.name} loading="lazy" className={item.canOpen ? '' : 'opacity-60'} />
+                          <button type="button" className="w-18 hover:scale-105"
+                                                  onClick={() => handleClickApp({id: item.id})}>
+                              <img src={item.icon} alt={item.name} loading="lazy" />
                               <div>{item.name}</div>
                           </button>
                         </div>
