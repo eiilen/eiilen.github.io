@@ -2,8 +2,8 @@ import { lantern, takoyaki, tree, wagasa } from "../assets/icons";
 
 const menus = [
   {
-    id: "aboutme",
-    name: "about me",
+    id: "about",
+    name: "about",
     icon: lantern,
   },
   {
@@ -29,8 +29,8 @@ export {
 
 const ABOUT_LOCATION = {
   id: 1,
-  type: "aboutme",
-  name: "about me",
+  type: "about",
+  name: "about",
 };
 const LINK_LOCATION = {
   id: 2,
@@ -49,7 +49,7 @@ const CONTACT_LOCATION = {
 };
 
 export const locations = {
-  aboutme: ABOUT_LOCATION,
+  about: ABOUT_LOCATION,
   link: LINK_LOCATION,
   work: WORK_LOCATION,
   contact: CONTACT_LOCATION,
@@ -58,7 +58,7 @@ export const locations = {
 const INITIAL_Z_INDEX = 1000;
 
 const WINDOW_CONFIG = {
-  aboutme: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+  about: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   link: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   work: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   contact: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
