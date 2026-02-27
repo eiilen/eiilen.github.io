@@ -58,7 +58,7 @@ export const locations = {
 const INITIAL_Z_INDEX = 1000;
 
 const WINDOW_CONFIG = {
-  about: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
+  about: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null, defaultPosition: { x: 300, y: 200 } },
   link: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   work: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
   contact: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },

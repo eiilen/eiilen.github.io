@@ -74,7 +74,7 @@ body {
 
 @layer components {
   #about {
-    @apply w-4xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-t-lg rounded-b-xl overflow-hidden;  
+    @apply w-4xl absolute bg-white shadow-2xl drop-shadow-2xl rounded-t-lg rounded-b-xl overflow-hidden;  
   }
   
   #contact {

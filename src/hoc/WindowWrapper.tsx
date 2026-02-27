@@ -8,8 +8,9 @@ import { Draggable } from "gsap/Draggable"
 const WindowWrapper = (Component: any, windowKey: any) => {
     const Wrapped = (props: any) => {
         const { focusWindow, windows }  = useWindowStore() as any
-        const { isOpen, zIndex }  = windows[windowKey]
+        const { isOpen, zIndex, defaultPosition }  = windows[windowKey]
         const ref = useRef<HTMLElement | null>(null)
+        const isInitialRender = useRef(true)
         
         useGSAP(() => {
             const el = ref.current
@@ -24,7 +25,22 @@ const WindowWrapper = (Component: any, windowKey: any) => {
             const el = ref.current
             if (!el) return () => {}
 
-            const [instance] = Draggable.create(el, {onPress: () => focusWindow(windowKey)})
+            if (isInitialRender.current) {
+                gsap.set(el, { 
+                    x: defaultPosition?.x ?? 0, 
+                    y: defaultPosition?.y ?? 0 
+                })
+                isInitialRender.current = false
+            }
+
+            const [instance] = Draggable.create(el, {onPress: () => focusWindow(windowKey),
+                bounds: { 
+                    minX: 0,
+                    maxX: document.documentElement.clientWidth - el.offsetWidth,
+                    minY: 0, 
+                },
+                inertia: true,
+            })
             
             return () => instance.kill()
         }, [])
@@ -38,7 +54,7 @@ const WindowWrapper = (Component: any, windowKey: any) => {
         return (
             <section id={windowKey} ref={ref} 
                 style={{ zIndex }}
-                className="absolute">
+                className="absolute top-0 left-0">
                 <Component {...props} />
             </section>
         )
