@@ -33,7 +33,7 @@ const Home = () => {
 
           <div className="fixed inset-0 z-10 flex items-center justify-center pointer-events-none">
             <div className="pointer-events-auto">
-              <div className="rounded-t-lg font-mono flex items-center bg-linear-to-br from-[#FFD6C9] to-[#FFC1B5] dark:from-[#3D2721] dark:to-[#4A2B23] border-x-2 border-t-2 dark:border-x-2 dark:border-t-2 text-white text-xl top-0 left-0 px-6 py-3">
+              <div className="rounded-t-lg font-mono flex items-center bg-linear-to-br from-secondary to-primary dark:from-[#3D2721] dark:to-[#4A2B23] border-x-2 border-t-2 dark:border-x-2 dark:border-t-2 text-white text-xl top-0 left-0 px-6 py-3">
                 <div className="flex gap-1 text-sm">
                   <span>🤍</span>
                   <span>🤍</span>
@@ -42,10 +42,10 @@ const Home = () => {
                 <div className="flex ml-2 grow flex-row justify-between">home</div>
               </div>
 
-              <div className="justify-center items-center flex flex-col bg-white/95 dark:bg-black/65 border-white border-2 rounded-b-xl m-0 shadow-flat w-(--window-width) h-(--window-height)">
+              <div className="justify-center items-center flex flex-col bg-white/95 dark:bg-black/65 border-secondary dark:border-white border-2 rounded-b-xl m-0 shadow-flat w-(--window-width) h-(--window-height)">
                 <div className="my-10">
-                  <p className="text-center font-mono font-medium font-body text-6xl">hi! <span className="font-bold text-transparent bg-clip-text bg-linear-to-r from-blue-300 via-indigo-300 to-pink-500">i’m ilen</span></p>
-                  <p className="text-center font-mono text-lg">developer | part-time chiikawa</p>      
+                  <p className="text-center font-medium font-body text-6xl">hi! <span className="font-bold text-transparent bg-clip-text bg-linear-to-r from-blue-300 via-indigo-300 to-pink-500">i’m ilen</span></p>
+                  <p className="text-center text-lg">developer | part-time chiikawa</p>      
                 </div>
                 <div className="flex gap-8 justify-center">
                   {menus.map((item) => (
