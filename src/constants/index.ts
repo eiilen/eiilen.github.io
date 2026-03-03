@@ -22,9 +22,36 @@ const menus = [
     icon: tree,
   },
 ];
+const social = [
+  {
+    id: 1,
+    name: "github",
+    icon: "fa-brands fa-github",
+    link: "https://github.com/eiilen",
+  },
+  {
+    id: 2,
+    name: "telegram",
+    icon: "fa-brands fa-telegram",
+    link: "https://t.me/ilenvin",
+  },
+  {
+    id: 3,
+    name: "linkedin",
+    icon: "fa-brands fa-square-linkedin",
+    link: "https://linkedin.com/in/ilenvin",
+  },
+  {
+    id: 4,
+    name: "instagram",
+    icon: "fa-brands fa-instagram",
+    link: "https://instagram.com/ilenvin",
+  },
+];
 
 export {
   menus,
+  social
 };
 
 const ABOUT_LOCATION = {

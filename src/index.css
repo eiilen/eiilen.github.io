@@ -29,6 +29,8 @@ body {
   --text-color: #F2A29B;
   --color-primary: #FFC1B5;
   --color-secondary: #FFD6C9;
+  --color-dark-primary: #4A2B23;
+  --color-dark-secondary: #3D2721;
 }
 
 @layer base {
@@ -94,11 +96,11 @@ body {
 
 @layer components {
   #about {
-    @apply w-4xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-t-lg rounded-b-xl overflow-hidden;  
+    @apply w-4xl absolute top-28 left-1/12 bg-white shadow-2xl drop-shadow-2xl rounded-t-lg rounded-b-xl overflow-hidden;  
   }
   
   #contact {
-    @apply w-2xl absolute top-60 left-5/12 bg-white shadow-2xl drop-shadow-2xl rounded-t-lg rounded-xl overflow-hidden;
+    @apply w-xl absolute top-30 left-6/12 bg-white shadow-2xl drop-shadow-2xl rounded-t-lg rounded-xl overflow-hidden;
   }
 }
 
