@@ -47,7 +47,7 @@ body {
 
   html,
   body {
-    @apply font-mono text-gray-600 dark:text-[#ffffffde] p-1 md:p-3 antialiased duration-200 select-none overscroll-none text-sm md:text-base;
+    @apply font-mono text-gray-600 dark:text-[#ffffffde] antialiased duration-200 select-none overscroll-none text-sm md:text-base;
     background-image: linear-gradient(
       180deg,
       rgb(var(--bg-from)),
@@ -96,11 +96,11 @@ body {
 
 @layer components {
   #about {
-    @apply w-4xl absolute top-28 left-1/12 bg-white shadow-2xl drop-shadow-2xl rounded-t-lg rounded-b-xl overflow-hidden;  
+    @apply w-4xl absolute top-28 left-1/12 bg-white shadow-[0_5px_0_0_#00000026] rounded-t-lg rounded-b-xl overflow-hidden;  
   }
   
   #contact {
-    @apply w-xl absolute top-30 left-6/12 bg-white shadow-2xl drop-shadow-2xl rounded-t-lg rounded-xl overflow-hidden;
+    @apply w-xl absolute top-30 left-6/12 bg-white shadow-[0_5px_0_0_#00000026] rounded-t-lg rounded-xl overflow-hidden;
   }
 }
 

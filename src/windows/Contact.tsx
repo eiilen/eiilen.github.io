@@ -38,7 +38,7 @@ const Contact = () => {
     <>
       <WindowHeader target="contact" title="contact" />
 
-      <div className="justify-center cursor-default items-center flex flex-col bg-yellow-50/55 dark:bg-black/65 border-secondary dark:border-white border-2 rounded-b-xl m-0 shadow-flat w-full h-[580]">
+      <div className="justify-center cursor-default items-center flex flex-col bg-yellow-50/55 dark:bg-black/65 border-secondary dark:border-white border-2 rounded-b-xl m-0 w-full h-[580]">
         <div className="flex flex-col items-center p-6 md:p-7 rounded-b-lg">
           <h2 className="font-semibold text-xl md:text-2xl mb-3">let's connect!</h2>
           <p className="text-center text-base">feel free to contact me on any of these platforms</p>
@@ -49,7 +49,7 @@ const Contact = () => {
               <div key={item.id} className="border rounded-lg p-2 m-1 md:border-0 md:m-3 md:self-center">
                   <button onClick={() => window.open(`${item.link}`, '_blank')} className="bg-transparent duration-250 cursor-pointer hover:scale-105 active:scale-90">
                     <div className="flex md:flex-col items-center">
-                      <i className={` ${item.icon} text-4xl`}></i>
+                      <i className={` ${item.icon} text-4xl pb-1`}></i>
                       <div className="text-center ml-6 md:ml-0">{item.name}</div>
                     </div>
                   </button>

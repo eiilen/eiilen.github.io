@@ -33,7 +33,7 @@ const Home = () => {
 
           <div className="fixed inset-0 z-10 flex items-center justify-center pointer-events-none">
             <div className="pointer-events-auto">
-              <div className="rounded-t-lg font-mono flex items-center bg-linear-to-br from-secondary to-primary dark:from-[#3D2721] dark:to-[#4A2B23] border-x-2 border-t-2 dark:border-x-2 dark:border-t-2 text-white text-xl top-0 left-0 px-6 py-3">
+              <div className="rounded-t-lg flex items-center bg-linear-to-br from-secondary to-primary dark:from-dark-secondary dark:to-dark-primary border-x-2 border-t-2 dark:border-x-2 dark:border-t-2 text-white text-xl top-0 left-0 px-6 py-3">
                 <div className="flex gap-1 text-sm">
                   <span>🤍</span>
                   <span>🤍</span>
