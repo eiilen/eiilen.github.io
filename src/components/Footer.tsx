@@ -2,10 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { buwu } from "../assets/audios";
 import { huachengGif, huachengUmbrella } from "../assets/images"
 import { social } from "../constants";
+import { useMute } from "../hooks/useMute";
+import useSound from "use-sound";
+
+import waterDripSfx from "../assets/sounds/water_drip_001.mp3"
+import clickSfx from "../assets/sounds/mouse_click.mp3"
 
 const Footer = () => {
     const audioRef = useRef(new Audio(buwu));
     const [isPlayingMusic, setIsPlayingMusic] = useState(false);
+
+    const [water] = useSound(waterDripSfx, {volume: 0.2});
+    const [click] = useSound(clickSfx, {volume: 0.2});
+    const mute = useMute();
 
     useEffect(() => {
     const audio = audioRef.current;
@@ -18,11 +27,23 @@ const Footer = () => {
       audio.pause();
     }
   }, [isPlayingMusic]);
+
+  useEffect(() => {
+    audioRef.current.muted = mute;
+  }, [mute]);
+
+  const handleHover = () => {
+    if (!mute) { water(); }
+  }
+  const handleClick = (link: string) => {
+    if (!mute) { click(); }
+    window.open(`${link}`, '_blank')
+  }
   return (
     <footer className="fixed pointer-events-none bottom-0 w-full h-32 z-50 flex flex-col items-center justify-end pb-2">
   
         <div className="pointer-events-auto right-5 bottom-1 absolute">
-            <button 
+            <button onMouseOver={() => handleHover()}
             onClick={() => setIsPlayingMusic(p => !p)} 
             className="group relative cursor-pointer transition-all duration-300 hover:-translate-y-2"
             >
@@ -52,7 +73,7 @@ const Footer = () => {
         </div> */}
         <div className="pointer-events-auto flex items-center gap-1 px-3">
             {social.filter((it) => it.id !== 4).map((item) => (
-            <button  key={item.id} onClick={() => window.open(`${item.link}`, '_blank')}
+            <button  key={item.id} onClick={() => handleClick(item.link)}
                 className="relative flex items-center justify-center h-12 w-12 rounded-xl transition-all duration-200 hover:-translate-y-1 active:scale-90">
                 <i className={`${item.icon} text-4xl`}></i>
             </button>
