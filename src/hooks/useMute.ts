@@ -11,7 +11,7 @@ export function toggleMute() {
   emit();
 }
 
-export function useSound() {
+export function useMute() {
   return useSyncExternalStore(
     (cb) => {
       listeners.add(cb);
