@@ -5,9 +5,7 @@ import { pfp } from '../assets/images'
 const About = () => {
   return (
     <>
-      {/* <div id="window-header"> */}
-        <WindowHeader target="about" title="about" />
-      {/* </div> */}
+      <WindowHeader target="about" title="about" />
 
       {/* <div className="cursor-default flex flex-col bg-white/95 dark:bg-black/95 border-white border-2 rounded-b-xl m-0 shadow-flat w-full h-(--window-height)"> */}
       <div className="cursor-default flex flex-col items-start bg-white/95 dark:bg-black/85 border-2 border-secondary dark:border-white rounded-b-xl m-0 shadow-flat w-full h-(--window-height)">
@@ -15,11 +13,11 @@ const About = () => {
             <img src={pfp} className="rounded-full w-45 h-45 duration-250 hover:scale-105" />
             <div className="md:pl-9">
               <div className="text-5xl font-bold mt-4 text-center md:text-left text-transparent bg-clip-text bg-linear-to-r from-blue-300 via-indigo-300 to-pink-500">Ilen Vin</div>
-              <div className="text-base md:text-xl text-center md:text-left md:pl-1">frontend developer</div>
+              <div className="text-base md:text-lg text-center md:text-left md:pl-1">frontend developer</div>
             </div>
           </div>
 
-          <div className="pt-5 pb-10 md:pb-20 px-5 md:px-12 w-full h-full overflow-y-auto text-xl md:text-xl/9">
+          <div className="pt-5 pb-10 md:pb-20 px-5 md:px-12 w-full h-full overflow-y-auto text-base md:text-lg/9">
             <div className="pb-3">hi! i'm ilen, a web developer. i...</div>
             <ul className="mt-2 pl-6 list-disc">
               <li>do frontend web development,</li>
@@ -30,8 +28,8 @@ const About = () => {
             
             <span className="font-semibold text-xl md:text-2xl">EDUCATION</span>
             <div className="my-2 border-l-4 pl-3 border-secondary">
-              <p className="md:pt-3 text-base md:text-xl/4">Bachelor of Science in Computer Science</p>
-              <span className="text-sm/6 text-gray-400">(GRADUATED CUM LAUDE 2022)</span>
+              <p className="md:pt-3 text-base md:text-lg/4">Bachelor of Science in Computer Science</p>
+              <span className="text-sm/6 text-gray-400">(GRADUATED 2022)</span>
             </div>
             <br/>
 
