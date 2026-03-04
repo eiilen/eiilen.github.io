@@ -4,6 +4,7 @@ import useSound from 'use-sound';
 
 import chimeSfx from '../assets/sounds/chime2.mp3';
 import boopSfx from '../assets/sounds/boop.mp3';
+import { useSoundController } from '../hooks/useSoundController';
 
 const Nav = () => {
     const { theme, toggleTheme } = useTheme();
@@ -11,9 +12,10 @@ const Nav = () => {
 
     const [chime] = useSound(chimeSfx, {volume: 0.4});
     const [boop] = useSound(boopSfx, {volume: 0.4});
+    const { playSound } = useSoundController();
 
   const handleToggleTheme = () => {
-    if (!mute) { boop(); }
+    playSound(boop);
     toggleTheme();
   }
 

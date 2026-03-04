@@ -7,36 +7,42 @@ import useSound from "use-sound";
 
 import waterDripSfx from "../assets/sounds/water_drip_001.mp3"
 import clickSfx from "../assets/sounds/mouse_click.mp3"
+import { useSoundController } from "../hooks/useSoundController";
 
 const Footer = () => {
     const audioRef = useRef(new Audio(buwu));
     const [isPlayingMusic, setIsPlayingMusic] = useState(false);
 
     const [water] = useSound(waterDripSfx, {volume: 0.2});
-    const [click] = useSound(clickSfx, {volume: 0.2});
+    const [click] = useSound(clickSfx, {volume: 0.4});
     const mute = useMute();
+    const { playSound } = useSoundController();
 
-    useEffect(() => {
-    const audio = audioRef.current;
-    audio.volume = 0.2;
-    audio.loop = true;
-    if(isPlayingMusic) {
-      audio.play();
-    }
-    return () => {
-      audio.pause();
-    }
-  }, [isPlayingMusic]);
+useEffect(() => {
+  const audio = audioRef.current;
+  
+  audio.loop = true;
+  audio.muted = mute;
+  audio.volume = 0.2;
 
-  useEffect(() => {
-    audioRef.current.muted = mute;
-  }, [mute]);
-
-  const handleHover = () => {
-    if (!mute) { water(); }
+  if (mute && isPlayingMusic) {
+    setIsPlayingMusic(false);
   }
+
+  if (isPlayingMusic && !mute) {
+    audio.play().catch((err) => {
+      console.warn("Playback prevented by browser autoplay policy:", err);
+    });
+  } else {
+    audio.pause();
+  }
+
+  return () => audio.pause();
+}, [isPlayingMusic, mute]);
+
+  const handleHover = () => playSound(water)
   const handleClick = (link: string) => {
-    if (!mute) { click(); }
+    playSound(click)
     window.open(`${link}`, '_blank')
   }
   return (
@@ -51,7 +57,7 @@ const Footer = () => {
                 className="w-24 h-24 object-contain drop-shadow-[0_10px_10px_rgba(0,0,0,0.2)]" />
             
             <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-black text-white text-[10px] px-2 py-1 rounded-full whitespace-nowrap">
-                {isPlayingMusic ? "Listening..." : "Play Music?"}
+                {mute ? "System Muted" : isPlayingMusic ? "Listening..." : "Play Music?"}
             </div>
             </button>
         </div>

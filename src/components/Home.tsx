@@ -2,9 +2,16 @@ import { menus } from "../constants"
 import { useLocationStore } from "../store/location"
 import { useWindowStore } from "../store/window"
 
+import clickSfx from "../assets/sounds/mouse_click.mp3"
+import useSound from "use-sound"
+import { useSoundController } from "../hooks/useSoundController"
+
 const Home = () => {
   const { openWindow, windows } = useWindowStore() as any
   const { setActiveLocation } = useLocationStore() as any
+
+  const [click] = useSound(clickSfx, {volume: 0.4});
+  const { playSound } = useSoundController();
   
   const handleClickApp = (app: any) => {
       const window = windows[app.id]
@@ -13,6 +20,7 @@ const Home = () => {
     
       setActiveLocation(app.id)
       openWindow(app.id)
+      playSound(click)
   }
   return (
     <section className="min-h-screen fixed flex items-center">
