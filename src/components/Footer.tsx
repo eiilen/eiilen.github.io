@@ -25,10 +25,6 @@ useEffect(() => {
   audio.muted = mute;
   audio.volume = 0.2;
 
-  if (mute && isPlayingMusic) {
-    setIsPlayingMusic(false);
-  }
-
   if (isPlayingMusic && !mute) {
     audio.play().catch((err) => {
       console.warn("Playback prevented by browser autoplay policy:", err);
@@ -53,7 +49,7 @@ useEffect(() => {
             onClick={() => setIsPlayingMusic(p => !p)} 
             className="group relative cursor-pointer transition-all duration-300 hover:-translate-y-2"
             >
-            <img src={!isPlayingMusic ? huachengUmbrella : huachengGif} alt="hua cheng" 
+            <img src={!isPlayingMusic || mute ? huachengUmbrella : huachengGif} alt="hua cheng" 
                 className="w-24 h-24 object-contain drop-shadow-[0_10px_10px_rgba(0,0,0,0.2)]" />
             
             <div className="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-black text-white text-[10px] px-2 py-1 rounded-full whitespace-nowrap">

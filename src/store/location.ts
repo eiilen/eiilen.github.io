@@ -3,7 +3,7 @@ import { locations } from "../constants"
 
 type Location = typeof locations[keyof typeof locations]
 
-const DEFAULT_LOCATION = locations.aboutme
+const DEFAULT_LOCATION = locations.about
 
 export function useLocationStore() {
   const [activeLocation, setActiveLocationState] = useState<Location>(

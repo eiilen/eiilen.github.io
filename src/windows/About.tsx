@@ -16,12 +16,14 @@ const About = () => {
               <div className="text-base md:text-lg text-center md:text-left md:pl-1">frontend developer</div>
             </div>
           </div>
+          <hr className="h-px bg-gray-50 dark:opacity-20 mt-4 md:mt-2 border-0 w-full"></hr>
 
           <div className="pt-5 pb-10 md:pb-20 px-5 md:px-12 w-full h-full overflow-y-auto text-base md:text-lg/9">
             <div className="pb-3">hi! i'm ilen, a web developer. i...</div>
             <ul className="mt-2 pl-6 list-disc">
               <li>do frontend web development,</li>
-              <li>develop scalable system.</li>
+              <li>develop scalable system,</li>
+              <li>like interactive website.</li>
             </ul>
 
             <div className="py-5">interested in collabolation? send me an email at <a href="mailto:ilen8vin@gmail.com" rel="noopener noreferrer">ilen8vin@gmail.com</a>! :)</div>
