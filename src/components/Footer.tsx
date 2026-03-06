@@ -73,7 +73,7 @@ useEffect(() => {
             </button>
             ))}
         </div> */}
-        <div className="pointer-events-auto flex items-center gap-1 px-3">
+        <div className="pointer-events-auto hidden md:flex items-center gap-1 px-3">
             {social.filter((it) => it.id !== 4).map((item) => (
             <button  key={item.id} onClick={() => handleClick(item.link)}
                 className="relative flex items-center justify-center h-12 w-12 rounded-xl transition-all duration-200 hover:-translate-y-1 active:scale-90">

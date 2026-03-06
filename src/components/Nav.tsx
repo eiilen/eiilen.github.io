@@ -25,9 +25,13 @@ const Nav = () => {
   }
   
   return (
-    <nav className="fixed z-30 h-14 p-1 md:p-3 backdrop-blur">
-      <i onClick={() => handleToggleTheme()} className={`fa-regular fa-${theme === 'light' ? "sun" : "moon"} fa-xl hover:cursor-pointer duration-200 hover:scale-110 hover:-rotate-20 rotate-0 active:scale-75`}></i>
-      <i onClick={() => handleToggleMute()} className={`fa-solid fa-${mute ? "volume-xmark" : "volume-high"} fa-lg ml-4 hover:cursor-pointer duration-200 hover:scale-110 active:scale-75`}></i>
+    <nav className="p-3">
+      <button onClick={() => handleToggleTheme()} className="p-2 duration-250 hover:-rotate-20 rotate-0 hover:scale-110 active:scale-80">
+        <i className={`fa-regular fa-${theme === "light" ? "sun" : "moon"} text-3xl md:text-2xl`}></i>
+      </button>
+      <button onClick={() => handleToggleMute()} className="p-2 duration-250 hover:scale-110 active:scale-80">
+        <i className={`fa-solid fa-${mute ? "volume-xmark" : "volume-high"} text-3xl md:text-2xl`}></i>
+      </button>
     </nav>
   )
 }

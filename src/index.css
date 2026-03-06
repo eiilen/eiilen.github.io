@@ -94,6 +94,29 @@ body {
   }
 }
 
+@layer utilities {
+  .modal {
+    pointer-events: none;
+    visibility: hidden;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    color: inherit;
+    transition: transform .3s ease-out,visibility allow-discrete .3s,background-color .3s ease-out,opacity .1s ease-out;
+    overscroll-behavior: contain;
+    z-index: 999;
+    background-color: #0000;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+  }
+}
+
 @layer components {
   #about {
     @apply w-4xl absolute top-28 left-1/12 bg-white shadow-[0_5px_0_0_#00000026] rounded-t-lg rounded-b-xl overflow-hidden;  
