@@ -25,14 +25,27 @@ const Home = () => {
   return (
     <section className="min-h-screen fixed flex items-center">
       {/* Mobile layout */}
-      <div className="flex flex-col items-center text-center gap-6 px-6 md:hidden">
-        <h1>hello! i'm ei</h1>
-        <p className="max-w-sm">
-          I design and build calm, minimal interfaces.
-        </p>
-        <button className="px-6 py-3 rounded-full bg-black text-white">
-          View work
-        </button>
+
+      <div className="block md:hidden">
+        <div className="flex flex-col items-center text-center gap-6 px-6 md:hidden">
+          <h1>hello! i'm ei</h1>
+          <p className="max-w-sm">
+            I design and build calm, minimal interfaces.
+          </p>
+          <button className="px-6 py-3 rounded-full bg-black text-white">
+            View work
+          </button>
+        </div>
+
+        <div role="alert" className="fixed z-99 bottom-0 p-6 bg-light/80 bg-opacity-80 flex justify-between alert alert-horizontal">
+          <div>
+            <p className="font-bold text-base">hey there!</p>
+            <div className="text-xs">just letting you know that this site is best experienced on desktop, some features might be wonky on different devices.</div>
+          </div>
+          <a href="">
+            <button className="cursor-pointer bg-primary text-white font-semibold rounded-md pt-2 pb-3 px-5 hover:opacity-85 hover:drop-shadow-sm active:brightness-97 text-base">okay</button>
+          </a>
+        </div>
       </div>
 
       {/* Desktop layout */}
