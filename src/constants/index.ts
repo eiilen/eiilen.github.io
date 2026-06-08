@@ -49,9 +49,61 @@ const social = [
   },
 ];
 
+const skills = [
+  {
+    id: 1,
+    name: "Angular",
+  },
+  {
+    id: 2,
+    name: "TypeScript",
+  },
+  {
+    id: 3,
+    name: "JavaScript",
+  },
+  {
+    id: 4,
+    name: "React",
+  },
+  {
+    id: 5,
+    name: "HTML/CSS",
+  },
+];
+
+const tools = [
+  {
+    id: 1,
+    name: "VsCode",
+  },
+  {
+    id: 2,
+    name: "Webstorm",
+  },
+  {
+    id: 3,
+    name: "Github",
+  },
+  {
+    id: 4,
+    name: "Gitlab",
+  },
+  {
+    id: 5,
+    name: "Figma",
+  },
+  {
+    id: 6,
+    name: "Postman",
+  },
+];
+
 export {
   menus,
-  social
+  social,
+  skills,
+  tools
 };
 
 const ABOUT_LOCATION = {

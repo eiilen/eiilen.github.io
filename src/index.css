@@ -125,6 +125,10 @@ body {
   #contact {
     @apply w-xl absolute top-30 left-6/12 bg-white shadow-[0_5px_0_0_#00000026] rounded-t-lg rounded-xl overflow-hidden;
   }
+  
+  #work {
+    @apply w-4xl absolute top-25 left-2/12 bg-white shadow-[0_5px_0_0_#00000026] rounded-t-lg rounded-xl overflow-hidden;
+  }
 }
 
 button:hover {

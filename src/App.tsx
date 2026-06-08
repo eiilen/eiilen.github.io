@@ -6,6 +6,7 @@ import { Draggable } from "gsap/Draggable"
 import About from './windows/About'
 import Contact from './windows/Contact'
 import Footer from './components/Footer'
+import Work from './windows/Work'
 gsap.registerPlugin(Draggable)
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
       <Home />
 
       <About />
+      <Work />
       <Contact />
       <Footer />
     </>
