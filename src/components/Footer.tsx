@@ -82,7 +82,7 @@ useEffect(() => {
             ))}
         </div>
         
-        <div className="text-sm uppercase tracking-widest">
+        <div className="text-sm hidden md:flex uppercase tracking-widest">
             © 2026 Ilen Vin
         </div>
     </footer>

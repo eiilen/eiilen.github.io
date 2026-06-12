@@ -26,12 +26,12 @@ const Nav = () => {
   
   return (
     <nav className="p-3">
-      <button onClick={() => handleToggleTheme()} className="p-2 duration-250 hover:-rotate-20 rotate-0 hover:scale-110 active:scale-80">
-        <i className={`fa-regular fa-${theme === "light" ? "sun" : "moon"} text-3xl md:text-2xl`}></i>
-      </button>
-      <button onClick={() => handleToggleMute()} className="p-2 duration-250 hover:scale-110 active:scale-80">
-        <i className={`fa-solid fa-${mute ? "volume-xmark" : "volume-high"} text-3xl md:text-2xl`}></i>
-      </button>
+      {/* <button onClick={() => handleToggleTheme()} className="p-2 duration-250 hover:-rotate-20 rotate-0 hover:scale-110 active:scale-80"> */}
+        <i onClick={() => handleToggleTheme()} className={`fa-regular fa-${theme === "light" ? "sun" : "moon"} text-3xl md:text-2xl p-2 duration-250 cursor-pointer hover:-rotate-20 rotate-0 hover:scale-110 active:scale-80`}></i>
+      {/* </button> */}
+      {/* <button onClick={() => handleToggleMute()} className="p-2 duration-250 hover:scale-110 active:scale-80"> */}
+        <i onClick={() => handleToggleMute()} className={`fa-solid fa-${mute ? "volume-xmark" : "volume-high"} text-3xl md:text-2xl cursor-pointer p-2 ml-2 duration-250 hover:scale-110 active:scale-80`}></i>
+      {/* </button> */}
     </nav>
   )
 }

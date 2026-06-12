@@ -129,6 +129,10 @@ body {
   #work {
     @apply w-4xl absolute top-25 left-2/12 bg-white shadow-[0_5px_0_0_#00000026] rounded-t-lg rounded-xl overflow-hidden;
   }
+
+  #link {
+    @apply w-2xl absolute top-25 left-2/12 bg-white shadow-[0_5px_0_0_#00000026] rounded-t-lg rounded-xl overflow-hidden;
+  }
 }
 
 button:hover {

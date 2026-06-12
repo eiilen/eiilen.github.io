@@ -5,6 +5,7 @@ import { useWindowStore } from "../store/window"
 import clickSfx from "../assets/sounds/mouse_click.mp3"
 import useSound from "use-sound"
 import { useSoundController } from "../hooks/useSoundController"
+import { xl9 } from "../assets/images"
 
 const Home = () => {
   const { openWindow, windows } = useWindowStore() as any
@@ -23,11 +24,11 @@ const Home = () => {
       playSound(click)
   }
   return (
-    <section className="min-h-screen fixed flex items-center">
+    <section className="min-h-screen flex items-center">
       {/* Mobile layout */}
 
       <div className="block md:hidden">
-        <div className="flex flex-col items-center text-center gap-6 px-6 md:hidden">
+        <div className="hidden flex-col items-center text-center gap-6 px-6 md:hidden">
           <h1>hello! i'm ei</h1>
           <p className="max-w-sm">
             I design and build calm, minimal interfaces.
@@ -37,7 +38,13 @@ const Home = () => {
           </button>
         </div>
 
-        <div role="alert" className="fixed z-99 bottom-0 p-6 bg-light/80 bg-opacity-80 flex justify-between alert alert-horizontal">
+        <div className="flex flex-col items-center -mt-18 p-7">
+          <h2 className="font-semibold text-xl md:text-2xl mb-3">under construction!</h2>
+          <p className="text-center text-base">we are working on mobile view, please visit our website on desktop or turn on desktop view</p>
+          <img alt="maintainance" loading="lazy" className="p-6" width="220" height="220" src={xl9} />
+        </div>
+
+        <div role="alert" className="fixed z-99 bottom-0 p-6 bg-light/80 bg-opacity-80 hidden md:flex justify-between alert alert-horizontal">
           <div>
             <p className="font-bold text-base">hey there!</p>
             <div className="text-xs">just letting you know that this site is best experienced on desktop, some features might be wonky on different devices.</div>
