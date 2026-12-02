@@ -100,7 +100,7 @@ const project = [
   {
     id: 2,
     name: "Mac Portfolio",
-    description: "Portfolio macOS like website, with pop-up window. i love how dynamic this one is. :)",
+    description: "Portfolio macOS like website, with pop-up window. i love how dynamic this one is :)",
     cover: mac_portfolio,
     link: "https://eiilen.github.io/mac-portfolio",
   },

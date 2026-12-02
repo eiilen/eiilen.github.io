@@ -69,7 +69,7 @@ const Work = () => {
               <div>
                 <p className="mt-5 text-xl font-semibold">Other dev projects:</p>
                 <ul className="py-5 list-disc pl-6 text-lg">
-                  <li>This website!</li><li>that's it for now, there are some more projects i'm working on in the background that i'll release soon :)</li>
+                  <li>This website!</li><li>that's it for now, there are some more projects i'm working on that i'll release later :)</li>
                 </ul>
               </div>
 
