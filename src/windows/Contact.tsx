@@ -47,7 +47,7 @@ const Contact = () => {
           <div className="flex flex-col pt-6 p-4 md:p-0 md:grid md:grid-cols-4 md:grid-rows-1 md:justify-center md:place-items-center">
             {social.map((item: any) => (
               <div key={item.id} className="border rounded-lg p-2 m-1 md:border-0 md:m-3 md:self-center">
-                  <button onClick={() => window.open(`${item.link}`, '_blank')} className="bg-transparent duration-250 cursor-pointer hover:scale-105 active:scale-90">
+                  <button onClick={() => window.open(`${item.link}`, '_blank')} className="bg-transparent! duration-250 cursor-pointer hover:scale-105 active:scale-90">
                     <div className="flex md:flex-col items-center">
                       <i className={` ${item.icon} text-4xl pb-1`}></i>
                       <div className="text-center ml-6 md:ml-0">{item.name}</div>
@@ -61,7 +61,7 @@ const Contact = () => {
           <a className="cursor-pointer" onClick={() => copyEmail('ilen8vin@gmail.com')}>ilen8vin@gmail.com</a>
           <br/>or press the button below to open your mail app.</p>
           <a href="mailto:ilen8vin@gmail.com" target="_blank" rel="noopener noreferrer">
-            <button className="cursor-pointer bg-primary text-white font-semibold rounded-md pt-2 pb-3 px-5
+            <button className="cursor-pointer bg-primary! text-white font-semibold rounded-md pt-2 pb-3 px-5
                 hover:opacity-85 hover:drop-shadow-sm active:brightness-97 text-base">send me an email!
             </button>
           </a>

@@ -1,4 +1,5 @@
 import { lantern, takoyaki, tree, wagasa } from "../assets/icons";
+import { d_portfolio, mac_portfolio } from "../assets/images";
 
 const menus = [
   {
@@ -46,6 +47,62 @@ const social = [
     name: "instagram",
     icon: "fa-brands fa-instagram",
     link: "https://instagram.com/ilenvin",
+  },
+];
+
+const links = [
+  {
+    id: 1,
+    name: "github",
+    icon: "fa-brands fa-github",
+    link: "https://github.com/eiilen",
+  },
+  {
+    id: 2,
+    name: "telegram",
+    icon: "fa-brands fa-telegram",
+    link: "https://t.me/ilenvin",
+  },
+  {
+    id: 3,
+    name: "linkedin",
+    icon: "fa-brands fa-square-linkedin",
+    link: "https://linkedin.com/in/ilenvin",
+  },
+  {
+    id: 4,
+    name: "instagram",
+    icon: "fa-brands fa-instagram",
+    link: "https://instagram.com/ilenvin",
+  },
+  // {
+  //   id: 5,
+  //   name: "x",
+  //   icon: "fa-brands fa-x-twitter",
+  //   link: "https://x.com/ilenvin",
+  // },
+  // {
+  //   id: 6,
+  //   name: "discord",
+  //   icon: "fa-brands fa-discord",
+  //   link: "https://discord.com/users/eivocado",
+  // },
+];
+
+const project = [
+  {
+    id: 1,
+    name: "3D Portfolio",
+    description: "3D interactive portfolio website, using react three fiber and gsap, good one to play around :)",
+    cover: d_portfolio,
+    link: "https://ei-vin.vercel.app",
+  },
+  {
+    id: 2,
+    name: "Mac Portfolio",
+    description: "Portfolio macOS like website, with pop-up window. i love how dynamic this one is. :)",
+    cover: mac_portfolio,
+    link: "https://eiilen.github.io/mac-portfolio",
   },
 ];
 
@@ -103,7 +160,9 @@ export {
   menus,
   social,
   skills,
-  tools
+  tools,
+  project,
+  links,
 };
 
 const ABOUT_LOCATION = {

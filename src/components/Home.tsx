@@ -79,7 +79,7 @@ const Home = () => {
                   {menus.map((item) => (
                     <div key={item.id} className="flex justify-center">
                         <div className="flex flex-col justify-center items-center">
-                          <button type="button" className="w-15 hover:scale-105 active:scale-90"
+                          <button type="button" className="w-15 bg-transparent! hover:scale-105 active:scale-90"
                                                   onClick={() => handleClickApp({id: item.id})}>
                               <img src={item.icon} alt={item.name} loading="lazy" />
                               <div className="pt-1">{item.name}</div>

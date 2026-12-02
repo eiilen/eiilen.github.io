@@ -47,7 +47,7 @@ useEffect(() => {
         <div className="pointer-events-auto right-5 bottom-1 absolute">
             <button onMouseOver={() => handleHover()}
             onClick={() => setIsPlayingMusic(p => !p)} 
-            className="group relative cursor-pointer transition-all duration-300 hover:-translate-y-2"
+            className="group bg-transparent! relative cursor-pointer transition-all duration-300 hover:-translate-y-2"
             >
             <img src={!isPlayingMusic || mute ? huachengUmbrella : huachengGif} alt="hua cheng" 
                 className="w-24 h-24 object-contain drop-shadow-[0_10px_10px_rgba(0,0,0,0.2)]" />
@@ -76,7 +76,7 @@ useEffect(() => {
         <div className="pointer-events-auto hidden md:flex items-center gap-1 px-3">
             {social.filter((it) => it.id !== 4).map((item) => (
             <button  key={item.id} onClick={() => handleClick(item.link)}
-                className="relative flex items-center justify-center h-12 w-12 rounded-xl transition-all duration-200 hover:-translate-y-1 active:scale-90">
+                className="relative bg-transparent! flex items-center justify-center h-12 w-12 rounded-xl transition-all duration-200 hover:-translate-y-1 active:scale-90">
                 <i className={`${item.icon} text-4xl`}></i>
             </button>
             ))}

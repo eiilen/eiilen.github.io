@@ -20,6 +20,7 @@ import xl7 from './xie_lian_7.png'
 import xl8 from './xie_lian_8.png'
 import xl9 from './xie_lian_9.png'
 import d_portfolio from './3d_portfolio.png'
+import mac_portfolio from './mac_portfolio.png'
 
 export {
     pfp,
@@ -44,4 +45,5 @@ export {
     xl8,
     xl9,
     d_portfolio,
+    mac_portfolio,
 }

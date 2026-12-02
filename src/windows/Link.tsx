@@ -1,24 +1,46 @@
+
 import WindowHeader from "../components/WindowHeader"
+import { links } from "../constants"
 import WindowWrapper from "../hoc/WindowWrapper"
 
 const Link = () => {
   return (
     <>
-    <WindowHeader target="link" title="link" />
+      <WindowHeader target="link" title="links" />
 
-    <div className="cursor-default flex flex-col items-start bg-white/95 dark:bg-black/85 border-2 border-secondary dark:border-white rounded-b-xl m-0 shadow-flat w-full h-[400]">
-      <div className="flex flex-col pt-6 p-4 md:p-0 md:grid md:grid-cols-4 md:grid-rows-2 md:justify-center md:place-items-center">
-        <div className="border rounded-lg border-gray-lighter p-2 m-1 md:border-0 md:m-3 md:self-center">
-          <button className="bg-transparent duration-250 cursor-pointer hover:scale-105 active:scale-90">
-            <div className="flex md:flex-col items-center">
-              <img draggable="false" alt="twitter" loading="lazy" width="128" height="128" decoding="async" data-nimg="1" className="hidden dark:block drop-shadow-flat w-(--icon-button-width)" />
-              <div className="font-mono font-bold text-lg md:text-(length:--body-size) text-center text-gray ml-6 md:ml-0">twitter</div>
-            </div>
-          </button>
+      <div className="cursor-default flex flex-col p-8 bg-white/95 dark:bg-black/85 border-2 border-secondary dark:border-white rounded-b-xl m-0 shadow-flat w-full h-100">
+
+        {/* Social links */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 justify-items-center w-full pt-2">
+
+          {links.map((item: any) => (
+            <button
+              key={item.id}
+              onClick={() => window.open(item.link, "_blank")}
+              className="appearance-none bg-transparent! border!
+                w-28 h-28 rounded-md border-gray-lighter
+                text-gray flex flex-col items-center justify-center
+                gap-2 cursor-pointer transition duration-250
+                hover:scale-105 active:scale-95"
+              style={{ backgroundColor: "transparent" }}
+            >
+              <i className={`${item.icon} text-4xl`} />
+
+              <span className="font-mono font-bold text-lg text-center text-gray">
+                {item.name}
+              </span>
+            </button>
+          ))}
+
         </div>
-        <p className="md:block flex mt-2 px-12 pt-3 pb-4 rounded-md border border-gray-lighter text-sm text-gray">clicking any of the links will open a new tab!</p>
+
+        {/* Bottom text */}
+        <p className="mt-auto mb-0 self-center text-center px-6 py-3
+          rounded-md border border-gray-lighter text-sm text-gray">
+          clicking any of the links will open a new tab!
+        </p>
+
       </div>
-    </div>
     </>
   )
 }

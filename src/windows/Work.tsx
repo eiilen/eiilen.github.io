@@ -1,11 +1,10 @@
 import WindowHeader from '../components/WindowHeader'
-import { skills, tools } from '../constants'
+import { project, skills, tools } from '../constants'
 import WindowWrapper from '../hoc/WindowWrapper'
 
 import noteSfx from "../assets/sounds/note2.mp3"
 import useSound from "use-sound"
 import { useSoundController } from "../hooks/useSoundController"
-import { d_portfolio } from '../assets/images'
 
 const Work = () => {
   const [note] = useSound(noteSfx, {volume: 0.4});
@@ -20,7 +19,7 @@ const Work = () => {
         
         <div className="cursor-default flex flex-col items-start bg-white/95 dark:bg-black/85 border-2 border-secondary dark:border-white rounded-b-xl m-0 shadow-flat w-full h-(--window-height)">
           <div className="pt-6 p-4 md:p-10 overflow-auto w-full h-full overflow-x-hidden">
-            <div className="bg-yellow-50/55 text-base p-5 md:p-6 mb-5 rounded-sm"><b>Accepting work offers via my <a href="mailto:ilen8vin@gmail.com" rel="noopener noreferrer">work email!</a></b><br/>I do illustration, animation, web design, and web/app development. :)</div>
+            <div className="bg-yellow-50/55 text-base p-5 md:p-6 mb-5 rounded-sm"><b>Accepting work offers via my <a href="mailto:ilen8vin@gmail.com" rel="noopener noreferrer">work email!</a></b><br/>I do web design, and web/app development. :)</div>
           
             <div className="md:columns-2 pt-2 pb-5">
               <div className="md:break-after-column">
@@ -45,18 +44,19 @@ const Work = () => {
 
             <div className="mt-6 mb-10 md:mb-0">
               <div className="font-mono font-semibold text-xl md:text-2xl">PROJECTS</div>
-              <div>
-                <div className="flex flex-col items-center md:items-start md:flex-row">
+              {project.map((item: any) => (
+              <div key={item?.id}>
+                <div className="flex flex-col items-center md:items-stretch md:flex-row">
                   <div className="w-75 h-62.5 py-2 md:py-5 md:pr-7 shrink-0">
-                    <img alt="3d portfolio" src={d_portfolio} loading="lazy" width="512" height="512" className="w-full h-full object-cover rounded-lg duration-150 hover:scale-103" />
+                    <img alt={item?.name} src={item?.cover} loading="lazy" className="w-full h-full object-cover rounded-lg duration-150 hover:scale-103" />
                   </div>
-                  <div className="py-5 flex flex-col items-center w-full">
-                    <h2 className="text-primary font-bold text-2xl md:text-(length:--subtitle-size) mb-1 w-full">3D Portfolio</h2>
-                    <p className="pt-2 pb-4 text-base md:text-(length:--body-size)">i really love virtual pets and desktop buddies, so i made this idle desktop pond full of my little frog characters :)</p>
-                    <a href="https://ei-vin.vercel.app" target="_blank" rel="noopener noreferrer">
-                      {/* <button className="cursor-pointer bg-yellow-50/55 text-primary font-semibold rounded-md pt-2 pb-3 px-5
-                      hover:opacity-85 hover:drop-shadow-sm active:brightness-97 text-base">see more</button> */}
-                      <button className="cursor-pointer bg-primary text-white font-semibold rounded-md pt-2 pb-3 px-5
+                  <div className="py-5 flex flex-col items-center md:items-start w-full relative">
+                    <h2 className="text-primary font-bold text-2xl md:text-md mb-1 w-full">{item?.name}</h2>
+                    <p className="pt-2 pb-4 text-base md:text-md">
+                      {item?.description}
+                    </p>
+                    <a href={item?.link} target="_blank" rel="noopener noreferrer" className="absolute bottom-5">
+                      <button className="cursor-pointer bg-primary! text-white font-semibold rounded-md pt-2 pb-3 px-5
                           hover:opacity-85 hover:drop-shadow-sm active:brightness-97 text-base">view
                       </button>
                     </a>
@@ -64,6 +64,7 @@ const Work = () => {
                 </div>
                 <hr className="h-px bg-gray-200 dark:opacity-20 mt-4 md:mt-2 border-0 w-full" />
               </div>
+              ))}
                 
               <div>
                 <p className="mt-5 text-xl font-semibold">Other dev projects:</p>
