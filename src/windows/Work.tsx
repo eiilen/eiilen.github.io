@@ -19,7 +19,7 @@ const Work = () => {
         
         <div className="cursor-default flex flex-col items-start bg-white/95 dark:bg-black/85 border-2 border-secondary dark:border-white rounded-b-xl m-0 shadow-flat w-full h-(--window-height)">
           <div className="pt-6 p-4 md:p-10 overflow-auto w-full h-full overflow-x-hidden">
-            <div className="bg-yellow-50/55 text-base p-5 md:p-6 mb-5 rounded-sm"><b>Accepting work offers via my <a href="mailto:ilen8vin@gmail.com" rel="noopener noreferrer">work email!</a></b><br/>I do web design, and web/app development. :)</div>
+            <div className="bg-yellow-50/55 text-base p-5 md:p-6 mb-5 rounded-sm"><b>Accepting work offers via my <a href="mailto:ilen8vin@gmail.com" rel="noopener noreferrer">work email!</a></b><br/>I do web design, mock up and web/app development. :)</div>
           
             <div className="md:columns-2 pt-2 pb-5">
               <div className="md:break-after-column">
