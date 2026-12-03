@@ -202,4 +202,7 @@ const WINDOW_CONFIG = {
   contact: { isOpen: false, zIndex: INITIAL_Z_INDEX, data: null },
 } as const;
 
+type WindowKey = keyof typeof WINDOW_CONFIG;
+
 export { INITIAL_Z_INDEX, WINDOW_CONFIG };
+export type { WindowKey };
