@@ -38,7 +38,7 @@ const Contact = () => {
     <>
       <WindowHeader target="contact" title="contact" />
 
-      <div className="justify-center cursor-default items-center flex flex-col bg-yellow-50/55 dark:bg-black/65 border-secondary dark:border-white border-2 rounded-b-xl m-0 w-full h-[580]">
+      <div className="justify-center cursor-default items-center flex flex-col bg-yellow-50/55 dark:bg-black/65 border-secondary dark:border-white border-2 rounded-b-xl m-0 w-full h-[670]">
         <div className="flex flex-col items-center p-6 md:p-7 rounded-b-lg">
           <h2 className="font-semibold text-xl md:text-2xl mb-3">let's connect!</h2>
           <p className="text-center text-base">feel free to contact me on any of these platforms</p>
